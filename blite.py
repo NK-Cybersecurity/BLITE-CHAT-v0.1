@@ -21,6 +21,207 @@ class Erreur(Exception):
     """Un refus à montrer tel quel à la personne."""
 
 
+# ───────────────────────────── Langues : py blite.py lang=en ─────────────────────────────
+# Le français sert de clé. Jamais traduits : les commandes, les 30 mots, les 8 mots de contrôle, et tout ce que les gens écrivent.
+ANGLAIS = {
+    # installation
+    "Il faut Python 3.12.5 ou plus récent : https://www.python.org/downloads/": "You need Python 3.12.5 or newer: https://www.python.org/downloads/",
+    'Il manque Tkinter. Installe-le puis relance :\n  sudo apt install python3-tk python3-venv': 'Tkinter is missing. Install it, then start again:\n  sudo apt install python3-tk python3-venv',
+    'Il manque Tkinter. Installe-le puis relance :\n  brew install python-tk': 'Tkinter is missing. Install it, then start again:\n  brew install python-tk',
+    'Il manque Tkinter : réinstalle Python depuis python.org.': 'Tkinter is missing: reinstall Python from python.org.',
+    "Premier lancement sur {systeme}.\n\nJe dois télécharger ces bibliothèques depuis pypi.org et les mettre dans\n{env}\n\n{noms}\n\nContinuer ?":
+        "First start on {systeme}.\n\nI need to download these libraries from pypi.org and put them in\n{env}\n\n{noms}\n\nContinue?",
+    'Installation, une minute environ…': 'Installing, about a minute…',
+    "L'installation a échoué. Vérifie Internet, puis relance.\n\n{e}": "The installation failed. Check your Internet connection, then start again.\n\n{e}",
+    'BLITE CHAT est déjà ouvert.': 'BLITE CHAT is already open.',
+    'BLITE ne roule pas sur un téléphone. Il lui faut un ordinateur Windows, Linux ou Mac.': 'BLITE does not run on a phone. It needs a Windows, Linux or Mac computer.',
+    # essai entre deux ordinateurs
+    'Essai de BLITE CHAT {version} sur {systeme}.': 'Testing BLITE CHAT {version} on {systeme}.',
+    "1. Aucun nœud Veilid ne répond sur cet ordinateur (127.0.0.1:5959). C'est ça qui bloque : démarre le nœud, puis relance l'essai.":
+        '1. No Veilid node answers on this computer (127.0.0.1:5959). This is the problem: start the node, then run the test again.',
+    '1. Nœud Veilid {version} trouvé : {etat}, {pairs} voisins.': '1. Veilid node {version} found: {etat}, {pairs} peers.',
+    "   Il n'est pas encore relié à Internet. Si ça reste comme ça, c'est la connexion ou le pare-feu de cet ordinateur.":
+        "   It is not connected to the Internet yet. If it stays like this, it is this computer's connection or firewall.",
+    "2. Le salon d'essai ne s'ouvre pas. C'est ça qui bloque. {e}": '2. The test room does not open. This is the problem. {e}',
+    "2. Salon d'essai ouvert.": '2. Test room open.',
+    "   Sur l'autre ordinateur, tape :\n\n   python3 blite.py essai {code}\n\n   (sous Windows : py blite.py …) J'attends l'autre 10 minutes.":
+        '   On the other computer, type:\n\n   python3 blite.py essai {code}\n\n   (on Windows: py blite.py …) I wait 10 minutes for the other one.',
+    "3. Rien reçu de l'autre ordinateur. Regarde ce que l'essai dit de son côté.": '3. Nothing received from the other computer. Look at what the test says over there.',
+    "3. Je reçois l'autre ordinateur ({s} s), mais il ne reçoit pas le mien.": '3. I receive the other computer ({s} s), but it does not receive mine.',
+    '3. Message reçu et réponse reçue ({s} s). Tout marche entre ces deux ordinateurs.': '3. Message received and answer received ({s} s). Everything works between these two computers.',
+    # clés, mots, puce, compte
+    'Il faut 28 caractères : 7 groupes de 4.': 'It takes 28 characters: 7 groups of 4.',
+    'Il y a une faute de frappe.': 'There is a typo.',
+    'Mot inconnu : {mot}': 'Unknown word: {mot}',
+    'Il faut 30 mots, il y en a {n}.': 'It takes 30 words, there are {n}.',
+    'Un mot est faux ou à la mauvaise place.': 'A word is wrong or in the wrong place.',
+    'installe tpm2-tools (sudo apt install tpm2-tools)': 'install tpm2-tools (sudo apt install tpm2-tools)',
+    "pas d'accès à /dev/tpmrm0 (sudo usermod -aG tss $USER, puis rouvre ta session)": 'no access to /dev/tpmrm0 (sudo usermod -aG tss $USER, then log in again)',
+    'Trousseau : commande refusée': 'Keychain: command refused',
+    'Trousseau : {e}': 'Keychain: {e}',
+    'la puce TPM': 'the TPM chip',
+    'le Trousseau de macOS': 'the macOS Keychain',
+    'la relecture ne correspond pas': 'what was read back does not match',
+    "Choisis un nom d'utilisateur.": 'Choose a username.',
+    'Mot de passe : 10 caractères au moins.': 'Password: at least 10 characters.',
+    'Le fichier du compte est abîmé. Récupère-le avec tes 30 mots.': 'The account file is damaged. Recover it with your 30 words.',
+    "La puce refuse d'ouvrir ce compte. Récupère-le avec tes 30 mots. ({e})": 'The chip refuses to open this account. Recover it with your 30 words. ({e})',
+    'Nom ou mot de passe incorrect.': 'Wrong name or password.',
+    'Adresse de courriel invalide.': 'Invalid email address.',
+    'Ton code BLITE CHAT': 'Your BLITE CHAT code',
+    "Ton code : {code}\n\nIl est bon 10 minutes. Si tu n'as rien demandé, ignore ce message.\n": "Your code: {code}\n\nIt is good for 10 minutes. If you did not ask for it, ignore this message.\n",
+    "Le courriel n'est pas parti : {e}": 'The email was not sent: {e}',
+    "Ce code n'est plus bon. Demandes-en un autre.": 'This code is no longer good. Ask for another one.',
+    # salon
+    'Une invitation commence par « blite: ».': 'An invitation starts with "blite:".',
+    "La clé de root dans l'invitation fait 54 caractères.": 'The root key in the invitation is 54 characters.',
+    "Il y a une faute dans l'invitation.": 'There is a mistake in the invitation.',
+    "Ce salon n'a pas de rôles.": 'This room has no roles.',
+    'Réservé à root et aux quantops.': 'Only root and the quantops can do that.',
+    'Réservé à root.': 'Only root can do that.',
+    'On ne met pas root ni soi-même en sourdine.': 'You cannot mute root or yourself.',
+    'Un quantop ne peut rien contre root ni un autre quantop.': 'A quantop can do nothing against root or another quantop.',
+    'Dix quantops au plus.': 'Ten quantops at most.',
+    "{nom} n'a encore rien écrit ici : je ne connais pas sa clé.": "{nom} has not written anything here yet: I do not know their key.",
+    'Tu es en sourdine encore {s} s. Tu ne vois rien d\'ici là.': 'You are muted for {s} more s. You see nothing until then.',
+    'La sourdine est levée.': 'The mute is lifted.',
+    '/silence NOM SECONDES · /quantop NOM · /dequantop NOM — réservé à root et aux quantops.': '/silence NAME SECONDS · /quantop NAME · /dequantop NAME — root and quantops only.',
+    '{nom} en sourdine {s} s.': '{nom} muted for {s} s.',
+    '{nom} est quantop.': '{nom} is a quantop.',
+    "{nom} n'est plus quantop.": '{nom} is no longer a quantop.',
+    'Nom : 1 à 24 lettres, chiffres, _ ou -.': 'Name: 1 to 24 letters, digits, _ or -.',
+    'Message trop long.': 'Message too long.',
+    "Cette invitation a déjà servi à quelqu'un d'autre. Demandes-en une nouvelle.": 'Someone else already used this invitation. Ask for a new one.',
+    'Salon plein ({places} personnes).': 'Room full ({places} people).',
+    'Le salon est plein et ma place est prise. Je lis encore, et je réessaie chaque minute.': 'The room is full and my seat is taken. I can still read, and I try again every minute.',
+    "Une place s'est libérée : tu peux écrire.": 'A seat is free: you can write.',
+    'Reconnecté.': 'Connected again.',
+    'Le réseau Veilid ne répond pas, je réessaie. ({e})': 'The Veilid network does not answer, trying again. ({e})',
+    '{n} caractère(s) caché(s) retiré(s) du message de {nom}. Relis avant de coller dans un terminal.': '{n} hidden character(s) removed from the message by {nom}. Read it again before you paste it in a terminal.',
+    "Une ancienne version de ma page a été remise, par quelqu'un ou par mon autre ordinateur. J'ai rétabli mes messages.":
+        'An old version of my page was put back, by someone or by my other computer. I restored my messages.',
+    '{nom} envoie trop de messages. Je les montre plus lentement.': '{nom} is sending too many messages. I am showing them more slowly.',
+    "Quelqu'un d'autre essaie d'utiliser cette invitation. Je l'ignore.": 'Someone else is trying to use this invitation. I am ignoring them.',
+    "{nom} est là. Pour être sûr que c'est la bonne personne : /controle": "{nom} is here. To be sure it is the right person: /controle",
+    "Le contrôle sert à deux, une fois l'autre arrivé.": 'The check is for one-on-one rooms, once the other person is here.',
+    "Le salon est plein : je ne peux pas écrire pour l'instant.": 'The room is full: I cannot write for now.',
+    'Message retenu : il contient ta clé Blake ou tes mots de récupération.': 'Message held back: it contains your Blake key or your recovery words.',
+    'Message trop long pour ce salon (environ {n} caractères au plus).': 'Message too long for this room (about {n} characters at most).',
+    "L'autre n'est pas encore arrivé. Le message partira à son arrivée.": 'The other person is not here yet. The message will go when they arrive.',
+    'Aucun nœud Veilid sur cet ordinateur (127.0.0.1:5959). Voir LISEZ-MOI-TABARNAK, « Le nœud ».': 'No Veilid node on this computer (127.0.0.1:5959). See the README, "The node".',
+    "Salon introuvable. L'autre personne doit l'avoir ouvert au moins une fois ; réessaie dans une minute.": 'Room not found. The other person must have opened it at least once; try again in a minute.',
+    "Le réseau Veilid n'est pas prêt. Réessaie dans une minute.": 'The Veilid network is not ready. Try again in a minute.',
+    'Ma place est contestée, je réessaie.': 'Someone wants my seat, trying again.',
+    # premier accès
+    'BLITE CHAT · prototype': 'BLITE CHAT · prototype',
+    'Erreur imprévue : {e}': 'Unexpected error: {e}',
+    'Premier accès': 'First time here',
+    "Ton nom d'utilisateur et ton courriel restent sur cet ordinateur. Dans le salon, on voit seulement ton pseudo.": 'Your username and your email stay on this computer. In the room, people see only your nickname.',
+    "Nom d'utilisateur": 'Username',
+    'Mot de passe (10 caractères au moins)': 'Password (at least 10 characters)',
+    'Courriel': 'Email',
+    'Continuer': 'Continue',
+    "J'ai déjà mes 30 mots": 'I already have my 30 words',
+    'Vérifier ton courriel': 'Check your email address',
+    "Aucun service d'envoi n'est fourni avec ce prototype. Pour envoyer le code à {adresse}, donne les accès d'une boîte d'envoi (SMTP). Ils servent une fois et ne sont pas gardés.":
+        'This prototype comes with no mail service. To send the code to {adresse}, give the login of an outgoing mailbox (SMTP). It is used once and not kept.',
+    'Serveur SMTP (TLS, port 465)': 'SMTP server (TLS, port 465)',
+    'Utilisateur SMTP (adresse complète)': 'SMTP user (full address)',
+    'Mot de passe SMTP': 'SMTP password',
+    'Code envoyé à {adresse}. Il est bon 10 minutes.': 'Code sent to {adresse}. It is good for 10 minutes.',
+    'Code à 6 chiffres': '6-digit code',
+    "Ce n'est pas le bon code.": 'That is not the right code.',
+    'Confirmer': 'Confirm',
+    'Remplis les trois champs, ou continue sans vérifier.': 'Fill in the three fields, or continue without checking.',
+    'Envoi…': 'Sending…',
+    'Envoyer le code': 'Send the code',
+    'Continuer sans vérifier mon courriel': 'Continue without checking my email',
+    'Ta clé Blake': 'Your Blake key',
+    "Écris-la sur papier et range-la hors ligne. Pas de photo, pas de courriel, pas de clavardage. À l'étape suivante, elle disparaît et tu la tapes à partir du papier.":
+        'Write it on paper and keep it offline. No photo, no email, no chat. At the next step it disappears and you type it from the paper.',
+    "Je l'ai écrite": 'I wrote it down',
+    'Tape ta clé Blake': 'Type your Blake key',
+    'À la main, à partir de ton papier. Le collage est désactivé. Les tirets sont facultatifs.': 'By hand, from your paper. Pasting is off. The dashes are optional.',
+    'Clé Blake': 'Blake key',
+    "Ce n'est pas cette clé.": 'That is not the key.',
+    'Revoir la clé': 'See the key again',
+    'Tes 30 mots de récupération': 'Your 30 recovery words',
+    "Même secret que ta clé. Ils servent si cet ordinateur brise ou si tu oublies ton mot de passe. Écris-les dans l'ordre : ils ne seront plus jamais affichés.":
+        'Same secret as your key. You need them if this computer breaks or if you forget your password. Write them in order: they will never be shown again.',
+    "J'ai écrit mes 30 mots sur papier": 'I wrote my 30 words on paper',
+    'Scellement dans la puce…': 'Sealing in the chip…',
+    "Sceller et effacer de l'écran": 'Seal and clear the screen',
+    'Compte créé, sans puce': 'Account created, without a chip',
+    "Je n'ai pas pu utiliser {abri} de cet ordinateur. Ta clé est protégée par ton mot de passe seulement : quelqu'un qui copie le fichier peut essayer des mots de passe.\n\n{avis}":
+        'I could not use {abri} of this computer. Your key is protected by your password only: someone who copies the file can try passwords.\n\n{avis}',
+    'Clé scellée': 'Key sealed',
+    "Ta clé est scellée par {abri} de cet ordinateur, et effacée de l'écran. Il te faudra ton mot de passe à chaque ouverture.":
+        'Your key is sealed by {abri} of this computer, and cleared from the screen. You will need your password every time.',
+    'Entrer': 'Enter',
+    # retours
+    'Connexion': 'Log in',
+    'Mot de passe': 'Password',
+    'Vérification…': 'Checking…',
+    'Récupérer avec mes 30 mots': 'Recover with my 30 words',
+    'Récupération': 'Recovery',
+    "Tape tes 30 mots dans l'ordre. Les accents sont facultatifs. Ta clé sera scellée de nouveau sur cet ordinateur.": 'Type your 30 words in order. Accents are optional. Your key will be sealed again on this computer.',
+    'Nouveau mot de passe (10 caractères au moins)': 'New password (at least 10 characters)',
+    'Scellement…': 'Sealing…',
+    'Récupérer': 'Recover',
+    'Retour': 'Back',
+    # fenêtre du salon
+    'Un seul salon à la fois': 'One room at a time',
+    'Ton pseudo dans le salon': 'Your nickname in the room',
+    'Un autre au hasard': 'Another random one',
+    'Invitation reçue': 'Invitation you received',
+    'Rejoindre': 'Join',
+    'Ou crée le tien :': 'Or create your own:',
+    'À deux': 'One-on-one',
+    'Entre amis · 32 personnes, longs messages': 'Friends · 32 people, long messages',
+    'Grand salon · 1000 personnes, 650 caractères par message': 'Large room · 1000 people, 650 characters per message',
+    'Copier le dernier message': 'Copy the last message',
+    'Inviter': 'Invite',
+    'Quitter le salon': 'Leave the room',
+    'Connexion au salon… /aide pour les commandes.': 'Connecting to the room… /aide for the commands.',
+    'Connexion impossible, je réessaie. ({e})': 'Cannot connect, trying again. ({e})',
+    'Salon à deux ouvert. Entrée envoie, Maj+Entrée change de ligne.': 'One-on-one room open. Enter sends, Shift+Enter starts a new line.',
+    'Salon ouvert. Entrée envoie, Maj+Entrée change de ligne.': 'Room open. Enter sends, Shift+Enter starts a new line.',
+    'Grand salon ouvert. Entrée envoie, Maj+Entrée change de ligne.': 'Large room open. Enter sends, Shift+Enter starts a new line.',
+    'Copié : {nom}, {n} ligne': 'Copied: {nom}, {n} line',
+    'Copié : {nom}, {n} lignes': 'Copied: {nom}, {n} lines',
+    '/nom NOUVEAU (ou /nom seul : au hasard) · /controle · /inviter · /quitter\n-- Clic droit sur un message : copie son texte seul.':
+        '/nom NEW (or /nom alone: random) · /controle · /inviter · /quitter\n-- Right-click a message: copies only its text.',
+    'Ton pseudo : {nom}': 'Your nickname: {nom}',
+    'Compare ces 8 mots de vive voix, ils doivent être pareils : {mots}': 'Compare these 8 words out loud, they must be the same: {mots}',
+    'Invitation': 'Invitation',
+    "Pour une seule personne. La première qui l'utilise prend la place.\nDonne-la en main propre, ou par un canal que tu crois sûr.": 'For one person only. The first one who uses it takes the seat.\nGive it in person, or through a channel you trust.',
+    "Toute personne qui l'a peut entrer et tout lire ({places} places).\nDonne-la en main propre, ou par un canal que tu crois sûr.": 'Anyone who has it can enter and read everything ({places} seats).\nGive it in person, or through a channel you trust.',
+    'Copiée': 'Copied',
+    "Copier l'invitation": 'Copy the invitation',
+    'Fermer': 'Close',
+    "Quitter ce salon ? Tes messages en seront retirés. Garde l'invitation si tu veux y revenir.": 'Leave this room? Your messages will be removed from it. Keep the invitation if you want to come back.',
+}
+
+
+def T(texte, **valeurs):
+    """La phrase dans la langue choisie. Les valeurs entrent après la traduction, et un texte sans valeurs n'est jamais lu comme un modèle."""
+    texte = ANGLAIS.get(texte, texte) if LANGUE == 'en' else texte
+    return texte.format(**valeurs) if valeurs else texte
+
+
+def choisir_langue(arguments, fichier=DOSSIER / 'langue'):
+    """lang=en ou lang=fr au lancement. Le choix est gardé pour les fois suivantes."""
+    voulue = next((a[5:].lower() for a in arguments if a.startswith('lang=')), None)
+    if voulue not in (None, 'fr', 'en'): sys.exit('lang=fr, lang=en')
+    try:
+        if voulue: fichier.parent.mkdir(parents=True, exist_ok=True, mode=0o700); fichier.write_text(voulue)
+        return voulue or ('en' if fichier.read_bytes()[:9].strip() == b'en' else 'fr')
+    except OSError: return voulue or 'fr'
+
+
+LANGUE = choisir_langue(sys.argv[1:]) if __name__ == '__main__' else 'fr'
+
+
 # ───────────────────────────── Installation (bibliothèque standard seulement) ─────────────────────────────
 # Versions fixes. Après chaque nom : les empreintes SHA-256 acceptées (base64) pour Python 3.12 à 3.14. pip refuse tout autre fichier.
 PAQUETS = """
@@ -50,11 +251,12 @@ def exigences():
 
 def preparer():
     """Relance le programme dans son environnement privé ; l'installe d'abord si la personne accepte."""
+    if sys.platform in ('ios', 'android'): sys.exit(T('BLITE ne roule pas sur un téléphone. Il lui faut un ordinateur Windows, Linux ou Mac.'))
     if sys.version_info < (3, 12, 5):
-        sys.exit("Il faut Python 3.12.5 ou plus récent : https://www.python.org/downloads/")
+        sys.exit(T("Il faut Python 3.12.5 ou plus récent : https://www.python.org/downloads/"))
     try: import tkinter
-    except ImportError: sys.exit({'Linux': 'Il manque Tkinter. Installe-le puis relance :\n  sudo apt install python3-tk python3-venv',
-                                  'Mac': 'Il manque Tkinter. Installe-le puis relance :\n  brew install python-tk'}.get(SYSTEME, 'Il manque Tkinter : réinstalle Python depuis python.org.'))
+    except ImportError: sys.exit(T({'Linux': 'Il manque Tkinter. Installe-le puis relance :\n  sudo apt install python3-tk python3-venv',
+                                  'Mac': 'Il manque Tkinter. Installe-le puis relance :\n  brew install python-tk'}.get(SYSTEME, 'Il manque Tkinter : réinstalle Python depuis python.org.')))
     env = DOSSIER / ('env-' + hashlib.sha256((PAQUETS + sys.version[:4]).encode()).hexdigest()[:8])
     if pathlib.Path(sys.prefix).resolve() == env.resolve(): return
     executable = lambda nom: env / ('Scripts' if SYSTEME == 'Windows' else 'bin') / (nom + ('.exe' if SYSTEME == 'Windows' else ''))
@@ -62,9 +264,9 @@ def preparer():
         import tkinter.messagebox as boite
         racine = tkinter.Tk(); racine.withdraw()
         noms = ', '.join(l.split()[0].replace('==', ' ') for l in PAQUETS.strip().splitlines())
-        if not boite.askyesno('BLITE CHAT', f"Premier lancement sur {SYSTEME}.\n\nJe dois télécharger ces bibliothèques depuis pypi.org et les mettre dans\n{env}\n\n{noms}\n\nContinuer ?"): sys.exit()
+        if not boite.askyesno('BLITE CHAT', T("Premier lancement sur {systeme}.\n\nJe dois télécharger ces bibliothèques depuis pypi.org et les mettre dans\n{env}\n\n{noms}\n\nContinuer ?", systeme=SYSTEME, env=env, noms=noms)): sys.exit()
         racine.destroy()
-        print('Installation, une minute environ…', flush=True)
+        print(T('Installation, une minute environ…'), flush=True)
         try:
             import venv
             shutil.rmtree(env, ignore_errors=True)
@@ -74,8 +276,10 @@ def preparer():
                             '--only-binary', ':all:', '--index-url', 'https://pypi.org/simple', '-r', env / 'exigences.txt'], check=True)
             (env / 'pret').touch()
         except (OSError, subprocess.CalledProcessError) as e:
-            boite.showerror('BLITE CHAT', f"L'installation a échoué. Vérifie Internet, puis relance.\n\n{e}"); sys.exit(1)
-    commande = [executable('pythonw' if SYSTEME == 'Windows' else 'python'), '-I', os.path.abspath(__file__)]
+            boite.showerror('BLITE CHAT', T("L'installation a échoué. Vérifie Internet, puis relance.\n\n{e}", e=e)); sys.exit(1)
+    essai = 'essai' in sys.argv[1:]               # il écrit dans le terminal : il lui faut python, pas pythonw
+    commande = [executable('pythonw' if SYSTEME == 'Windows' and not essai else 'python'), '-I', os.path.abspath(__file__), 'lang=' + LANGUE, *(a for a in sys.argv[1:] if not a.startswith('lang='))]
+    if essai: sys.exit(subprocess.run(commande).returncode)
     if SYSTEME == 'Windows': subprocess.Popen(commande); sys.exit()
     os.execv(commande[0], [str(c) for c in commande])
 
@@ -146,6 +350,59 @@ def decoder(genre, texte):
     return secret
 
 
+def coder_cle(data):
+    """32 octets -> 54 caractères, avec 14 bits de contrôle. Pour la clé publique de root dans l'invitation ; mêmes lettres sûres que le reste."""
+    n = int.from_bytes(data, 'big') << 14 | int.from_bytes(derive('contrôle clé', data, n=2), 'big') >> 2
+    c = ''.join(ALPHABET[n >> 5 * i & 31] for i in reversed(range(54)))
+    return '-'.join(c[i:i + 4] for i in range(0, 54, 4))
+
+
+def decoder_cle(texte):
+    c = simplifier(texte)
+    if len(c) != 54 or not set(c) <= set(ALPHABET): raise Erreur("La clé de root dans l'invitation fait 54 caractères.")
+    n = 0
+    for x in c: n = n << 5 | ALPHABET.index(x)
+    data = ((n >> 14) & (2**256 - 1)).to_bytes(32, 'big')
+    if coder_cle(data).replace('-', '') != c: raise Erreur("Il y a une faute dans l'invitation.")
+    return data
+
+
+def nouvelle_racine():
+    """Une identité root : paire Ed25519 tirée au hasard, jamais dérivée du secret du salon. Rend (privée 32 o, publique 32 o)."""
+    p = Ed25519PrivateKey.generate()
+    return p.private_bytes_raw(), p.public_key().public_bytes_raw()
+
+
+# ── Registre d'ordres : root, et les quantops qu'il nomme, publient des ordres signés et numérotés. Remettre un vieux numéro ne fait rien. ──
+def signer_ordres(prive, numero, contenu):
+    """Les octets à publier dans le record d'un registre. `contenu` : un dictionnaire d'ordres (ex. {'quantops': [...], 'silence': {...}})."""
+    corps = json.dumps({'n': numero, 'c': contenu}, ensure_ascii=False, separators=(',', ':'), sort_keys=True).encode()
+    k = Ed25519PrivateKey.from_private_bytes(prive)
+    return k.sign(derive('registre', k.public_key().public_bytes_raw(), corps)) + corps
+
+
+def lire_ordres(pub, v):
+    """(numéro, contenu) si c'est bien signé par `pub` et bien formé, sinon None."""
+    try:
+        sig, corps = v[:64], v[64:]
+        Ed25519PublicKey.from_public_bytes(pub).verify(sig, derive('registre', pub, corps))
+        d = json.loads(corps)
+        if type(d.get('n')) is int and isinstance(d.get('c'), dict): return d['n'], d['c']
+    except (InvalidSignature, ValueError, TypeError, KeyError): pass
+    return None
+
+
+def silence_jusqu(moi_b64, root_b64, root_contenu, ordres_quantops):
+    """Instant (ms) jusqu'où `moi` est en sourdine. Root silence tout le monde sauf lui-même ; un quantop nommé par root silence
+    seulement ceux qui ne sont ni root ni quantop. `ordres_quantops` : liste de (clé publique b64, contenu) déjà vérifiés."""
+    quantops = set(root_contenu.get('quantops') or [])
+    jusqu = 0 if moi_b64 == root_b64 else int((root_contenu.get('silence') or {}).get(moi_b64, 0) or 0)
+    if moi_b64 != root_b64 and moi_b64 not in quantops:
+        for pub_b64, c in ordres_quantops:
+            if pub_b64 in quantops: jusqu = max(jusqu, int((c.get('silence') or {}).get(moi_b64, 0) or 0))
+    return jusqu
+
+
 def nu(mot): return ''.join(c for c in unicodedata.normalize('NFD', mot.lower()) if c.isalpha())
 
 
@@ -159,8 +416,8 @@ def mots_en_graine(texte):
     """28 mots tirés au hasard + 2 mots de contrôle, qui attrapent une faute ou deux mots inversés."""
     mots = [m for m in map(nu, re.split(r'[\s\d.,;:]+', texte)) if m]
     inconnus = [m for m in mots if m not in RANG]
-    if inconnus: raise Erreur(f'Mot inconnu : {inconnus[0]}')
-    if len(mots) != 30: raise Erreur(f'Il faut 30 mots, il y en a {len(mots)}.')
+    if inconnus: raise Erreur(T('Mot inconnu : {mot}', mot=inconnus[0]))
+    if len(mots) != 30: raise Erreur(T('Il faut 30 mots, il y en a {n}.', n=len(mots)))
     o = bytes(RANG[m] for m in mots)
     if derive('contrôle mots', o[:28], n=2) != o[28:]: raise Erreur('Un mot est faux ou à la mauvaise place.')
     return o[:28]
@@ -221,9 +478,9 @@ class PuceWindows:
 class PuceLinux:
     """tpm2-tools. Le secret passe par l'entrée standard, jamais dans la ligne de commande."""
     def __init__(self):
-        if not shutil.which('tpm2_create'): raise OSError('installe tpm2-tools (sudo apt install tpm2-tools)')
+        if not shutil.which('tpm2_create'): raise OSError(T('installe tpm2-tools (sudo apt install tpm2-tools)'))
         if not os.environ.get('TPM2TOOLS_TCTI') and not os.access('/dev/tpmrm0', os.R_OK | os.W_OK):
-            raise OSError('pas d\'accès à /dev/tpmrm0 (sudo usermod -aG tss $USER, puis rouvre ta session)')
+            raise OSError(T('pas d\'accès à /dev/tpmrm0 (sudo usermod -aG tss $USER, puis rouvre ta session)'))
 
     def dans(self, travail):
         with tempfile.TemporaryDirectory() as t:
@@ -253,9 +510,9 @@ class PuceLinux:
 class PuceMac:
     """Trousseau de macOS. Un script Python n'a pas droit au Secure Enclave : c'est le Trousseau, pas la puce directement."""
     def trousseau(self, commande):
-        if not re.fullmatch(r'[\w -]+', commande): raise OSError('Trousseau : commande refusée')
+        if not re.fullmatch(r'[\w -]+', commande): raise OSError(T('Trousseau : commande refusée'))
         r = subprocess.run(['security', '-i'], input=commande.encode() + b'\n', capture_output=True, timeout=60)
-        if r.returncode or r.stderr.strip(): raise OSError('Trousseau : ' + r.stderr.decode('utf-8', 'replace')[-200:])
+        if r.returncode or r.stderr.strip(): raise OSError(T('Trousseau : {e}', e=r.stderr.decode('utf-8', 'replace')[-200:]))
         return r.stdout.decode().strip()
 
     def sceller(self, donnees):
@@ -298,7 +555,7 @@ class Compte:
         interieur = chiffrer(cls.verrou(nom, passe, sel), cle)
         try:
             puce = PUCES[SYSTEME](); scelle = puce.sceller(interieur)
-            if puce.ouvrir(scelle) != interieur: raise OSError('la relecture ne correspond pas')
+            if puce.ouvrir(scelle) != interieur: raise OSError(T('la relecture ne correspond pas'))
             abri = SYSTEME
         except (OSError, ValueError, subprocess.TimeoutExpired) as e:
             scelle, abri, avis = {'bloc': b64(interieur)}, 'aucun', str(e)
@@ -321,7 +578,7 @@ class Compte:
         except (OSError, ValueError, KeyError, TypeError): raise Erreur('Le fichier du compte est abîmé. Récupère-le avec tes 30 mots.')
         try: interieur = db64(d['scelle']['bloc']) if d['abri'] == 'aucun' else PUCES[d['abri']]().ouvrir(d['scelle'])
         except (OSError, KeyError, ValueError, TypeError, subprocess.TimeoutExpired) as e:
-            raise Erreur(f"La puce refuse d'ouvrir ce compte. Récupère-le avec tes 30 mots. ({e})")
+            raise Erreur(T("La puce refuse d'ouvrir ce compte. Récupère-le avec tes 30 mots. ({e})", e=e))
         try: cle = dechiffrer(cls.verrou(nom, passe, sel), interieur)
         except InvalidTag: raise Erreur('Nom ou mot de passe incorrect.')
         c = cls(cle, json.loads(dechiffrer(derive('compte', cle), prive)), d['abri'])
@@ -347,11 +604,11 @@ class CodeCourriel:
 
     def envoyer(self, serveur, utilisateur, passe, de, smtp=smtplib.SMTP_SSL):
         """Toujours chiffré (TLS, port 465). Les accès servent une fois et ne sont pas gardés."""
-        m = EmailMessage(); m['Subject'], m['From'], m['To'] = 'Ton code BLITE CHAT', de, self.adresse
-        m.set_content(f'Ton code : {self.code}\n\nIl est bon 10 minutes. Si tu n\'as rien demandé, ignore ce message.\n')
+        m = EmailMessage(); m['Subject'], m['From'], m['To'] = T('Ton code BLITE CHAT'), de, self.adresse
+        m.set_content(T('Ton code : {code}\n\nIl est bon 10 minutes. Si tu n\'as rien demandé, ignore ce message.\n', code=self.code))
         try:
             with smtp(serveur, 465, timeout=20, context=ssl.create_default_context()) as s: s.login(utilisateur, passe); s.send_message(m)
-        except (OSError, smtplib.SMTPException) as e: raise Erreur(f"Le courriel n'est pas parti : {e}")
+        except (OSError, smtplib.SMTPException) as e: raise Erreur(T("Le courriel n'est pas parti : {e}", e=e))
 
     def verifier(self, texte):
         if self.horloge() > self.fin or self.essais <= 0: raise Erreur('Ce code n\'est plus bon. Demandes-en un autre.')
@@ -365,18 +622,21 @@ class Invitation:
     PLACES = {'duo': 2, 'amis': 32, 'grand': 1000}
     TAILLE = {'duo': 32000, 'amis': 32000, 'grand': 1000}          # Veilid : 32 Ko par place, 1 Mo par salon
 
-    def __init__(self, genre, secret=None):
+    def __init__(self, genre, secret=None, root=None):
         self.genre, self.secret = genre, secret or secrets.token_bytes(16)
+        self.root = root if genre != 'duo' else None      # les salons « à deux » restent sans rôles
         self.places, self.taille = self.PLACES[genre], self.TAILLE[genre]
         self.id, self.cle, self.proprietaire, self.registre = (derive(u, genre.encode(), self.secret) for u in ('salon id', 'salon clé', 'salon propriétaire', 'salon registre'))
 
-    def texte(self): return f'blite:{self.genre}:{coder(self.genre, self.secret)}'
+    def texte(self):
+        base = f'blite:{self.genre}:{coder(self.genre, self.secret)}'
+        return base + (f':{coder_cle(self.root)}' if self.root else '')
 
     @classmethod
     def lire(cls, texte):
-        m = re.fullmatch(r'blite:(duo|amis|grand):([0-9a-z -]+)', texte.strip().lower())
-        if not m: raise Erreur('Une invitation commence par « blite: ».')
-        return cls(m[1], decoder(m[1], m[2]))
+        parts = texte.strip().lower().split(':')
+        if len(parts) not in (3, 4) or parts[0] != 'blite' or parts[1] not in cls.PLACES: raise Erreur('Une invitation commence par « blite: ».')
+        return cls(parts[1], decoder(parts[1], parts[2]), decoder_cle(parts[3]) if len(parts) == 4 else None)
 
 
 # ───────────────────────────── Textes venus des autres ─────────────────────────────
@@ -409,15 +669,30 @@ class Salon:
 
     À deux, les messages ont en plus une clé d'échange X25519 : une invitation volée après coup ne permet pas de les lire."""
     OUBLI = 30 * 86400 * 1000                     # une place muette depuis 30 jours est libre
+    RAFALE = 30                                   # messages montrés d'un coup par place (chacun en garde 20), puis un par seconde
+    RETARD = 600 * 1000                           # un message plus vieux que ça, arrivé après un plus récent, est une vieille page remise
 
     def __init__(self, invitation, transport, compte, dire, repos=None):
         self.inv, self.t, self.compte, self.dire = invitation, transport, compte, dire
         self.etat = compte.prive['salon']
-        self.signeur = Ed25519PrivateKey.from_private_bytes(derive('identité', compte.cle, invitation.id))      # différente dans chaque salon
-        self.moi = self.signeur.public_key().public_bytes_raw()
+        self.signeur_prive = derive('identité', compte.cle, invitation.id)      # différente dans chaque salon
+        self.signeur = Ed25519PrivateKey.from_private_bytes(self.signeur_prive)
+        self.moi = self.signeur.public_key().public_bytes_raw(); self.moi_b64 = b64(self.moi)
         self.x = X25519PrivateKey.from_private_bytes(derive('échange', compte.cle, invitation.id))
         self.place, self.miens, self.attente, self.dernier = None, [], [], 0
         self.vus, self.lus, self.noms, self.session, self.sale, self.alerte = {}, {}, {nu_nom(self.nom): [self.moi]}, None, False, False
+        self.debits, self.bavards, self.titulaires = {}, set(), {}
+        self.rival = self.debout = self.ancien = None; self.efface = False
+        self.racine = invitation.root            # clé publique de root (None : vieux salon, sans rôles)
+        self.suis_root = False
+        rp = self.etat.get('root_prive')
+        if self.racine and rp:
+            try: self.suis_root = Ed25519PrivateKey.from_private_bytes(bytes.fromhex(rp)).public_key().public_bytes_raw() == self.racine
+            except (ValueError, TypeError): pass
+        # registre d'ordres : ce que je lis des autres, et le mien si je suis root ou quantop
+        self.sourdine_jusqu, self.en_sourdine, self.registre_sale = 0, False, False
+        self.ordres_num, self.root_contenu, self.quantops = {}, {}, {}
+        self.mon_num = self.etat.get('ordres_num', 0); self.mon_contenu = dict(self.etat.get('ordres') or {})
         self.repos = repos or (20 if invitation.genre == 'grand' else 5)
         self.reveil, self.prochain = asyncio.Event(), 0; transport.reveil = self.reveil
 
@@ -430,6 +705,7 @@ class Salon:
             if self.inv.genre == 'duo':
                 corps = {'n': self.nom, 'x': b64(self.x.public_key().public_bytes_raw())}
                 if self.session: corps['s'] = b64(chiffrer(self.session, json.dumps(self.miens, ensure_ascii=False).encode()))
+                elif self.ancien: corps['s'] = self.ancien      # pas encore lu par l'autre : je le garde tel quel en attendant sa clé
             else: corps = {'n': self.nom, 'm': self.miens}
             j = json.dumps(corps, ensure_ascii=False, separators=(',', ':')).encode()
             p = self.place.to_bytes(2, 'big')
@@ -457,30 +733,74 @@ class Salon:
             v = await self.t.lire(self.place)
             deja = v and self.deballer(self.place, v)
             if deja and deja[0] != self.moi: raise Erreur('Cette invitation a déjà servi à quelqu\'un d\'autre. Demandes-en une nouvelle.')
-            if deja: self.reprendre(deja[1])
+            if deja and isinstance(deja[1].get('s'), str): self.ancien = deja[1]['s']
         else: await self.s_asseoir()
         self.sale = True
 
-    async def s_asseoir(self):
+    async def regarder_la_salle(self):
         occupees = {}
         async def regarder(i): occupees[i] = self.deballer(i, await self.t.lire(i) or b'')
         prises = [i for i, s in enumerate(await self.t.versions()) if s is not None]
         for k in range(0, len(prises), 16): await asyncio.gather(*map(regarder, prises[k:k + 16]))
-        for i, d in occupees.items():
-            if d and d[0] == self.moi: self.place = i; self.reprendre(d[1]); return
+        return occupees
+
+    def libres(self, occupees):
         limite = maintenant() - self.OUBLI
         def libre(i):
             d = occupees.get(i)
             return not d or not d[1].get('m') or max((m[0] for m in messages_valides(d[1]['m'])), default=0) < limite
         # Une place vide jamais utilisée d'abord ; une place muette seulement s'il n'y a plus rien d'autre.
-        vides = [i for i in range(self.inv.places) if not occupees.get(i)] or [i for i in range(self.inv.places) if libre(i)]
-        if not vides: raise Erreur(f'Salon plein ({self.inv.places} personnes).')
+        return [i for i in range(self.inv.places) if not occupees.get(i)] or [i for i in range(self.inv.places) if libre(i)]
+
+    async def s_asseoir(self):
+        occupees = await self.regarder_la_salle()
+        for i, d in occupees.items():
+            if d and d[0] == self.moi: self.place = i; self.reprendre(d[1]); return
+        vides = self.libres(occupees)
+        if not vides: raise Erreur(T('Salon plein ({places} personnes).', places=self.inv.places))
         debut = [i for i in vides if i < 512]      # le grand salon se remplit par le début : Veilid.versions() lit la suite seulement s'il le faut
         self.place = secrets.choice(debut if len(debut) > 100 else vides)
 
+    async def se_deplacer(self):
+        """Quelqu'un est assis à ma place : je regarde la salle et j'en prends une vraiment libre. S'il n'y en a pas, la plus petite clé
+        garde la place et l'autre lit seulement ; sinon les deux se réécriraient sans fin."""
+        rival, self.rival = self.rival, None
+        autres = [i for i in self.libres(await self.regarder_la_salle()) if i != self.place]
+        if autres: self.place = secrets.choice(autres)
+        elif rival < self.moi:
+            self.place, self.debout = None, time.monotonic() + 60
+            self.dire('info', 'Le salon est plein et ma place est prise. Je lis encore, et je réessaie chaque minute.')
+
+    async def se_rasseoir(self):
+        libres = self.libres(await self.regarder_la_salle())
+        if libres: self.place, self.debout, self.sale = secrets.choice(libres), None, True; self.dire('info', "Une place s'est libérée : tu peux écrire.")
+        else: self.debout = time.monotonic() + 60
+
     def reprendre(self, corps):
-        if self.inv.genre != 'duo': self.miens = messages_valides(corps.get('m'))
+        self.miens = messages_valides(corps.get('m')); self.dernier = max([self.dernier] + [m[0] for m in self.miens])
+
+    def montrer_les_miens(self, nom):
+        """Ceux que cette fenêtre n'a pas encore montrés : écrits avant de la rouvrir, ou sur mon autre ordinateur, avec le même compte."""
+        for m in self.miens:
+            if not self.deja_vu(self.moi, m): self.noter(self.moi, m); self.montrer(self.nom_affiche(nom, self.moi), *m)
         self.dernier = max([self.dernier] + [m[0] for m in self.miens])
+
+    @staticmethod
+    def marque(m): return m[0], blake3(m[1].encode('utf-8', 'surrogatepass')).digest(8)      # l'heure ne suffit pas : deux ordinateurs peuvent écrire à la même milliseconde
+
+    def deja_vu(self, pub, m):
+        vus, m = self.lus.get(pub), self.marque(m)
+        return bool(vus) and (m in vus or m[0] < max(vus)[0] - self.RETARD or len(vus) >= 200 and m < min(vus))
+
+    def noter(self, pub, m):
+        vus = self.lus.setdefault(pub, set()); vus.add(self.marque(m))
+        if len(vus) > 200: vus.remove(min(vus))
+
+    def montrer(self, nom, t, texte):
+        if maintenant() < self.sourdine_jusqu: return          # en sourdine : je ne vois rien pendant ce temps
+        corps_propre, retires = propre(texte)
+        self.dire('message', nom, min(t, maintenant()), corps_propre)
+        if retires: self.dire('info', T('{n} caractère(s) caché(s) retiré(s) du message de {nom}. Relis avant de coller dans un terminal.', n=retires, nom=nom))
 
     # — vivre —
     async def vivre(self):
@@ -493,20 +813,22 @@ class Salon:
                 panne = False
             except Erreur as e: self.dire('info', str(e))
             except Exception as e:
-                if not panne: self.dire('info', f'Le réseau Veilid ne répond pas, je réessaie. ({type(e).__name__})')
+                if not panne: self.dire('info', T('Le réseau Veilid ne répond pas, je réessaie. ({e})', e=type(e).__name__))
                 panne = True
             try: await asyncio.wait_for(self.reveil.wait(), self.repos)
             except TimeoutError: pass
             self.reveil.clear()
 
     async def tour(self):
-        await self.publier()                      # d'abord ce que j'ai à dire
+        await self.publier(); await self.publier_ordres()      # d'abord ce que j'ai à dire
+        await self.appliquer_ordres()                          # et ce que root ou les quantops ont ordonné
         signales = sorted(self.t.signales); self.t.signales.clear()
         if signales and time.monotonic() < self.prochain:      # Veilid a dit quelles places ont changé : je lis celles-là seulement
             for i, v in zip(signales, await asyncio.gather(*map(self.t.lire, signales))): self.recevoir(i, v or b'')
         else:
+            if self.debout is not None and time.monotonic() >= self.debout: await self.se_rasseoir()
             await self.tout_relire(); self.prochain = time.monotonic() + self.repos
-        await self.publier()
+        await self.publier(); await self.publier_ordres()
 
     async def tout_relire(self):
         versions = await self.t.versions()
@@ -514,35 +836,58 @@ class Salon:
         for k in range(0, len(changees), 16):
             lot = changees[k:k + 16]
             for i, v in zip(lot, await asyncio.gather(*map(self.t.lire, lot))):
-                self.recevoir(i, v or b''); self.vus[i] = versions[i]
+                if self.recevoir(i, v or b''): self.vus[i] = versions[i]      # sinon il reste des messages à montrer : à relire
 
     async def publier(self):
-        if self.sale:
+        if self.rival: await self.se_deplacer()
+        if self.sale and self.place is not None:
             self.sale = False; v = self.emballer()
             try: await self.t.ecrire(self.place, v)
             except Exception: self.sale = True; raise
 
     def recevoir(self, place, v):
+        """Faux s'il reste des messages retenus à cette place."""
         d = self.deballer(place, v)
         if place == self.place:
-            if d and d[0] == self.moi: return
+            if d and d[0] == self.moi: self.reconnaitre(d[1]); return True
             self.sale = True
             if self.inv.genre != 'duo' and d:       # deux personnes ont pris la même place en même temps : je change, et je lis quand même l'autre
-                self.place = secrets.choice([i for i in range(self.inv.places) if i not in self.vus and i != place] or [place])
-        if not d: return
+                self.rival = d[0]
+        if not d: return True
         pub, corps = d
         if self.inv.genre == 'duo':
-            if not self.rencontrer(pub, corps): return
-            try: liste = json.loads(dechiffrer(self.session, db64(corps['s']))) if 's' in corps else []
-            except (InvalidTag, ValueError, TypeError, RecursionError): return
-        else: liste = corps.get('m')
-        nom = self.nom_affiche(corps['n'], pub)
-        for t, texte in messages_valides(liste):
-            if t <= self.lus.get(pub, 0): continue
-            self.lus[pub] = t
-            corps_propre, retires = propre(texte)
-            self.dire('message', nom, min(t, maintenant()), corps_propre)
-            if retires: self.dire('info', f'{retires} caractère(s) caché(s) retiré(s) du message de {nom}. Relis avant de coller dans un terminal.')
+            if not self.rencontrer(pub, corps): return True
+        for m in self.messages(corps):
+            if self.deja_vu(pub, m): continue
+            if not self.laisser_passer(place, pub, corps['n']): return False
+            self.noter(pub, m); self.montrer(self.nom_affiche(corps['n'], pub), *m)
+        return True
+
+    def messages(self, corps):
+        if self.inv.genre != 'duo': return messages_valides(corps.get('m'))
+        try: return messages_valides(json.loads(dechiffrer(self.session, db64(corps['s'])))) if self.session and 's' in corps else []
+        except (InvalidTag, ValueError, TypeError, RecursionError): return []
+
+    def reconnaitre(self, corps):
+        """C'est bien ma signature, mais peut-être une ancienne page remise par quelqu'un d'autre pour effacer la suite, ou mon autre ordinateur.
+        Je réunis les deux, et je réécris seulement s'il manque un de mes messages."""
+        la = self.messages(corps); tous = sorted(self.miens + [m for m in la if m not in self.miens])[-20:]
+        if any(m not in la for m in tous):
+            if not self.sale and not self.efface and all(self.deja_vu(self.moi, m) for m in la):        # rien de neuf dedans : ce n'est pas mon autre ordinateur qui écrit
+                self.efface = True; self.dire('info', "Une ancienne version de ma page a été remise, par quelqu'un ou par mon autre ordinateur. J'ai rétabli mes messages.")
+            self.sale = True
+        self.miens = tous; self.montrer_les_miens(corps['n'])
+
+    def laisser_passer(self, place, pub, nom):
+        """La première personne lue à une place a son propre compte ; toutes les autres à cette place s'en partagent un : changer d'identité ne redonne
+        rien, et inonder la place de quelqu'un ne le fait pas taire. Ce qui dépasse attend, et c'est dit une fois."""
+        qui = place, self.titulaires.setdefault(place, pub) == pub
+        reste, avant = self.debits.get(qui, (self.RAFALE, time.monotonic())); t = time.monotonic()
+        reste = min(self.RAFALE, reste + t - avant); ok = reste >= 1
+        self.debits[qui] = (reste - ok, t)
+        if not ok and qui not in self.bavards:
+            self.bavards.add(qui); self.dire('info', T('{nom} envoie trop de messages. Je les montre plus lentement.', nom=self.nom_affiche(nom, pub)))
+        return ok
 
     def rencontrer(self, pub, corps):
         """À deux : la première personne arrivée est la bonne, pour toujours. Une autre est ignorée."""
@@ -556,8 +901,9 @@ class Salon:
         a, b = (self.moi + x, pub + autre) if self.etat.get('hote') else (pub + autre, self.moi + x)
         self.session, self.entente = derive('duo', commun, self.inv.secret, a, b), a + b
         if not self.etat.get('pair'): self.etat['pair'] = b64(pub); self.compte.garder()
-        self.dire('info', f"{self.nom_affiche(corps['n'], pub)} est là. Pour être sûr que c'est la bonne personne : /controle")
-        self.miens += self.attente; self.attente = []; self.sale = True; self.reveil.set()
+        self.dire('info', T("{nom} est là. Pour être sûr que c'est la bonne personne : /controle", nom=self.nom_affiche(corps['n'], pub)))
+        if self.ancien: self.miens, self.ancien = self.messages({'s': self.ancien}), None
+        self.miens = (self.miens + self.attente)[-20:]; self.attente = []; self.montrer_les_miens(self.nom); self.sale = True; self.reveil.set()
         return True
 
     def controle(self):
@@ -575,21 +921,89 @@ class Salon:
     def envoyer(self, texte):
         texte = propre(texte)[0].strip('\n')
         if not texte.strip(): return
+        if self.debout is not None: raise Erreur("Le salon est plein : je ne peux pas écrire pour l'instant.")
         if contient_secret(texte, self.compte.cle): raise Erreur('Message retenu : il contient ta clé Blake ou tes mots de récupération.')
         self.dernier = max(self.dernier + 1, maintenant())
         m = [self.dernier, texte]
         cout = len(json.dumps(m, ensure_ascii=False).encode()) * (4 / 3 if self.inv.genre == 'duo' else 1)
-        if cout > self.inv.taille - 330: raise Erreur(f'Message trop long pour ce salon (environ {int((self.inv.taille - 330) * (.74 if self.inv.genre == "duo" else 1))} caractères au plus).')
+        if cout > self.inv.taille - 330: raise Erreur(T('Message trop long pour ce salon (environ {n} caractères au plus).', n=int((self.inv.taille - 330) * (.74 if self.inv.genre == 'duo' else 1))))
         if self.inv.genre == 'duo' and not self.session:
             self.attente.append(m); self.dire('info', "L'autre n'est pas encore arrivé. Le message partira à son arrivée.")
         else: self.miens = (self.miens + [m])[-20:]; self.sale = True
-        self.dire('message', self.nom, m[0], texte); self.reveil.set()
+        self.noter(self.moi, m); self.dire('message', self.nom, m[0], texte); self.reveil.set()
 
     def renommer(self, nom):
         self.compte.prive['pseudo'] = nom_valide(nom); self.compte.garder()
         rang = self.noms.setdefault(nu_nom(nom), [])
         if self.moi not in rang: rang.append(self.moi)
         self.sale = True; self.reveil.set()
+
+    # — registre d'ordres : rôles et /silence —
+    def _pub_de(self, nom):
+        base, _, rang = nom.strip().partition('#')
+        pubs = self.noms.get(nu_nom(base)); i = int(rang) - 1 if rang.isdigit() else 0
+        if not pubs or not 0 <= i < len(pubs): raise Erreur(T("{nom} n'a encore rien écrit ici : je ne connais pas sa clé.", nom=nom.strip()))
+        return pubs[i]
+
+    def _ma_cle_registre(self):
+        """(privée, publique) du registre que je peux écrire : celui de root, ou le mien si root m'a nommé quantop. Sinon None."""
+        if self.suis_root:
+            try: return bytes.fromhex(self.etat['root_prive']), self.racine
+            except (KeyError, ValueError): return None
+        return (self.signeur_prive, self.moi) if self.moi_b64 in (self.root_contenu.get('quantops') or []) else None
+
+    def _exige_role(self):
+        if self.racine is None: raise Erreur("Ce salon n'a pas de rôles.")
+        cle = self._ma_cle_registre()
+        if not cle: raise Erreur('Réservé à root et aux quantops.')
+        return cle
+
+    def silence(self, nom, secondes):
+        self._exige_role()
+        cb = b64(self._pub_de(nom))
+        if cb == self.moi_b64: raise Erreur('On ne met pas root ni soi-même en sourdine.')
+        if not self.suis_root and (cb == self.root_contenu.get('root') or cb in (self.root_contenu.get('quantops') or [])):
+            raise Erreur('Un quantop ne peut rien contre root ni un autre quantop.')
+        secondes = max(1, min(int(secondes or 0), 7 * 86400))
+        sil = dict(self.mon_contenu.get('silence') or {}); sil[cb] = maintenant() + secondes * 1000
+        self.mon_contenu['silence'] = sil; self.registre_sale = True; self.reveil.set()
+
+    def nommer_quantop(self, nom, enlever=False):
+        if self.racine is None: raise Erreur("Ce salon n'a pas de rôles.")
+        if not self.suis_root: raise Erreur('Réservé à root.')
+        b = b64(self._pub_de(nom)); qs = list(self.mon_contenu.get('quantops') or [])
+        if enlever: qs = [x for x in qs if x != b]
+        elif b not in qs:
+            if len(qs) >= 10: raise Erreur('Dix quantops au plus.')
+            qs.append(b)
+        self.mon_contenu['quantops'] = qs; self.registre_sale = True; self.reveil.set()
+
+    async def appliquer_ordres(self):
+        """Lit le registre de root, puis ceux des quantops qu'il nomme, et calcule jusqu'où je suis en sourdine. Un vieux numéro ne change rien."""
+        if self.racine is None or not hasattr(self.t, 'lire_registre'): return
+        cle_registre = b64(self.racine)              # le record de root est repéré par sa clé (séparée) ; son contenu dit quelle identité de message est root
+        v = await self.t.lire_registre(self.racine); r = v and lire_ordres(self.racine, v)
+        if r and r[0] > self.ordres_num.get(cle_registre, 0): self.ordres_num[cle_registre], self.root_contenu = r[0], r[1]
+        actifs = []
+        for qb in (self.root_contenu.get('quantops') or []):
+            try: qpub = db64(qb)
+            except (ValueError, TypeError): continue
+            vv = await self.t.lire_registre(qpub); rr = vv and lire_ordres(qpub, vv)
+            if rr and rr[0] > self.ordres_num.get(qb, 0): self.ordres_num[qb], self.quantops[qb] = rr[0], rr[1]
+            if qb in self.quantops: actifs.append((qb, self.quantops[qb]))
+        self.sourdine_jusqu = silence_jusqu(self.moi_b64, self.root_contenu.get('root', ''), self.root_contenu, actifs)
+        sourd = maintenant() < self.sourdine_jusqu
+        if sourd and not self.en_sourdine: self.en_sourdine = True; self.dire('info', T('Tu es en sourdine encore {s} s. Tu ne vois rien d\'ici là.', s=round((self.sourdine_jusqu - maintenant()) / 1000)))
+        elif not sourd and self.en_sourdine: self.en_sourdine = False; self.dire('info', 'La sourdine est levée.')
+
+    async def publier_ordres(self):
+        cle = self._ma_cle_registre()
+        if self.registre_sale and cle and hasattr(self.t, 'ecrire_registre'):
+            if self.suis_root: self.mon_contenu['root'] = self.moi_b64      # root publie son identité de message, pour qu'on le protège
+            self.registre_sale = False; self.mon_num += 1
+            self.etat['ordres_num'], self.etat['ordres'] = self.mon_num, self.mon_contenu; self.compte.garder()
+            try: await self.t.ecrire_registre(cle[0], signer_ordres(cle[0], self.mon_num, self.mon_contenu))
+            except Exception: self.registre_sale = True; raise
 
     async def quitter(self):
         """Vide ma place : mes messages disparaissent du salon (pas des écrans des autres)."""
@@ -649,10 +1063,91 @@ class Veilid:
             if r is None or r.data == octets: return
         raise Erreur("Ma place est contestée, je réessaie.")
 
+    # — registre d'ordres : un record Veilid séparé par identité (root, chaque quantop). Repéré par la clé publique + un secret tiré du salon :
+    #   tout le monde peut lire, seul le propriétaire (celui qui a la clé privée) peut écrire. Chemin vérifié uniquement par --reseau (deux nœuds).
+    async def _record_registre(self, pub, prive=None):
+        import veilid; T = self.T; K = T.CryptoKind.CRYPTO_KIND_VLD0
+        self.records = getattr(self, 'records', {})
+        if bytes(pub) in self.records: return self.records[bytes(pub)]
+        ss = T.SharedSecret.from_value(K, T.BareSharedSecret.from_bytes(derive('registre ordres', self.inv.secret)))
+        plan = T.DHTSchema.dflt(1)
+        try:
+            if prive is not None:
+                paire = T.KeyPair.from_value(K, T.BareKeyPair.from_parts(T.BarePublicKey.from_bytes(pub), T.BareSecretKey.from_bytes(prive)))
+                cle = await self.api.get_dht_record_key(plan, paire.key(), ss)
+                try: d = await self.rc.create_dht_record(K, plan, paire); await self.rc.close_dht_record(d.key)
+                except veilid.VeilidAPIError: pass
+                await self.rc.open_dht_record(cle, paire)
+            else:
+                cle = await self.api.get_dht_record_key(plan, T.TypedKey.from_value(K, T.BarePublicKey.from_bytes(pub)), ss)
+                await self.rc.open_dht_record(cle, None)
+        except veilid.VeilidAPIError:
+            self.records[bytes(pub)] = None; return None
+        self.records[bytes(pub)] = cle; return cle
+
+    async def lire_registre(self, pub):
+        cle = await self._record_registre(pub)
+        if cle is None: return None
+        v = await self.rc.get_dht_value(cle, self.T.ValueSubkey(0), True)
+        return v and v.data
+
+    async def ecrire_registre(self, prive, v):
+        pub = Ed25519PrivateKey.from_private_bytes(prive).public_key().public_bytes_raw()
+        cle = await self._record_registre(pub, prive)
+        if cle is not None: await self.rc.set_dht_value(cle, self.T.ValueSubkey(0), v)
+
     async def fermer(self):
-        for faire in (lambda: self.rc and self.rc.close_dht_record(self.cle), lambda: self.rc and self.rc.release(), lambda: self.api and self.api.release()):
+        fins = [lambda c=c: self.rc and self.rc.close_dht_record(c) for c in getattr(self, 'records', {}).values() if c is not None]
+        for faire in fins + [lambda: self.rc and self.rc.close_dht_record(self.cle), lambda: self.rc and self.rc.release(), lambda: self.api and self.api.release()]:
             try: await asyncio.wait_for(faire() or asyncio.sleep(0), 10)
             except Exception: pass
+
+
+# ───────────────────────────── Essai entre deux ordinateurs : py blite.py essai ─────────────────────────────
+async def etat_du_noeud():
+    import veilid
+    async def rien(_): pass
+    api = await veilid.json_api_connect(*Veilid.noeud, rien)
+    try: a = (await api.get_state()).attachment; return await api.veilid_version_string(), str(getattr(a.state, 'value', a.state)), a.public_internet_ready, a.live_peer_count
+    finally: await api.release()
+
+
+async def essai(code='', ecrire=lambda l: print(l, flush=True), patience=600, adieu=15):
+    """Sans compte ni fenêtre, dans un salon jetable : dit à quelle étape ça bloque. Rend 0 si les deux ordinateurs se parlent.
+    À la fin, il reste encore `adieu` secondes : l'autre attend peut-être ma réponse."""
+    ecrire(T('Essai de BLITE CHAT {version} sur {systeme}.', version=VERSION, systeme=SYSTEME))
+    try: version, etat, pret, pairs = await etat_du_noeud()
+    except OSError: ecrire(T("1. Aucun nœud Veilid ne répond sur cet ordinateur (127.0.0.1:5959). C'est ça qui bloque : démarre le nœud, puis relance l'essai.")); return 1
+    ecrire(T('1. Nœud Veilid {version} trouvé : {etat}, {pairs} voisins.', version=version, etat=etat, pairs=pairs))
+    if not pret: ecrire(T("   Il n'est pas encore relié à Internet. Si ça reste comme ça, c'est la connexion ou le pare-feu de cet ordinateur."))
+    try: inv = Invitation.lire(code) if code else Invitation('amis')
+    except Erreur as e: ecrire(T(str(e))); return 1
+    c = Compte(secrets.token_bytes(16), {'pseudo': SYSTEME, 'salon': {'invitation': inv.texte(), 'hote': not code}}, 'aucun'); c.garder = lambda: None
+    recus, moi, debut = {}, secrets.token_hex(4), time.monotonic()
+    def dire(genre, *a):
+        if genre == 'info': ecrire('   ' + T(a[0])); return
+        mot, _, reste = a[2].partition(' ')
+        if mot == 'bonjour' and reste != moi and 'bonjour' not in recus: recus['bonjour'] = time.monotonic(); s.envoyer('reçu ' + reste)
+        elif mot == 'reçu' and reste == moi: recus['reçu'] = time.monotonic()
+    s = Salon(inv, Veilid(), c, dire); vie = None
+    try:
+        while True:
+            try: await s.entrer(); break
+            except Exception as e:
+                await s.t.fermer()
+                if time.monotonic() - debut > min(90, patience): ecrire(T("2. Le salon d'essai ne s'ouvre pas. C'est ça qui bloque. {e}", e=T(str(e)) if isinstance(e, Erreur) else type(e).__name__)); return 1
+                await asyncio.sleep(3)
+        ecrire(T("2. Salon d'essai ouvert."))
+        if not code: ecrire(T("   Sur l'autre ordinateur, tape :\n\n   python3 blite.py essai {code}\n\n   (sous Windows : py blite.py …) J'attends l'autre 10 minutes.", code=inv.texte()))
+        s.envoyer('bonjour ' + moi); vie, debut = asyncio.create_task(s.vivre()), time.monotonic()
+        while len(recus) < 2 and time.monotonic() - debut < (patience if not code else min(120, patience)): await asyncio.sleep(.05)
+        if len(recus) == 2: await asyncio.sleep(adieu); ecrire(T('3. Message reçu et réponse reçue ({s} s). Tout marche entre ces deux ordinateurs.', s=round(max(recus.values()) - debut))); return 0
+        ecrire(T("3. Je reçois l'autre ordinateur ({s} s), mais il ne reçoit pas le mien.", s=round(recus['bonjour'] - debut)) if recus else T("3. Rien reçu de l'autre ordinateur. Regarde ce que l'essai dit de son côté.")); return 1
+    finally:
+        if vie: vie.cancel()
+        try: await asyncio.wait_for(s.quitter(), 10)
+        except Exception: pass
+        await s.t.fermer()
 
 
 # ───────────────────────────── Fenêtre ─────────────────────────────
@@ -688,7 +1183,7 @@ def fenetre():
     class App(tk.Tk):
         def __init__(self):
             super().__init__()
-            self.title('BLITE CHAT · prototype'); self.configure(bg=NOIR); self.geometry('980x740'); self.minsize(720, 620)
+            self.title(T('BLITE CHAT · prototype')); self.configure(bg=NOIR); self.geometry('980x740'); self.minsize(720, 620)
             self.boite, self.compte, self.salon, self.tache, self.rapport, self.corps = queue.Queue(), None, None, None, None, []
             self.boucle = asyncio.new_event_loop(); threading.Thread(target=self.boucle.run_forever, daemon=True).start()
             self.protocol('WM_DELETE_WINDOW', self.fermer); self.relever()
@@ -710,7 +1205,7 @@ def fenetre():
             def fil():
                 try: r = travail()
                 except Erreur as e: m = str(e); self.boite.put(lambda: finir(lambda: self.dire(m)))
-                except Exception as e: m = f'Erreur imprévue : {type(e).__name__} {e}'; self.boite.put(lambda: finir(lambda: self.dire(m)))
+                except Exception as e: m = T('Erreur imprévue : {e}', e=f'{type(e).__name__} {e}'); self.boite.put(lambda: finir(lambda: self.dire(m)))
                 else: self.boite.put(lambda: finir(lambda: suite(r)))
             threading.Thread(target=fil, daemon=True).start()
 
@@ -721,16 +1216,16 @@ def fenetre():
             self.carte_ = c = tk.Frame(self, bg=FOND, highlightbackground=VERT, highlightthickness=1, padx=30, pady=22)
             c.place(relx=.5, rely=.5, anchor='center', width=largeur)
             tk.Label(c, text='BLITE CHAT_', bg=FOND, fg=VERT, font=(POLICE, 26, 'bold')).pack(anchor='w')
-            tk.Label(c, text=titre, bg=FOND, fg=VERT, font=(POLICE, 13)).pack(anchor='w', pady=(2, 8))
+            tk.Label(c, text=T(titre), bg=FOND, fg=VERT, font=(POLICE, 13)).pack(anchor='w', pady=(2, 8))
             if texte: self.texte(texte)
             return c
 
         def texte(self, texte, couleur=PALE):
-            l = tk.Label(self.carte_, text=texte, bg=FOND, fg=couleur, font=(POLICE, 10), justify='left', wraplength=self.carte_.place_info()['width'] and int(self.carte_.place_info()['width']) - 64)
+            l = tk.Label(self.carte_, text=T(texte), bg=FOND, fg=couleur, font=(POLICE, 10), justify='left', wraplength=self.carte_.place_info()['width'] and int(self.carte_.place_info()['width']) - 64)
             l.pack(anchor='w', pady=4); return l
 
         def champ(self, nom, cache=False, valeur='', a_la_main=False):
-            tk.Label(self.carte_, text=nom, bg=FOND, fg=SOMBRE, font=(POLICE, 10)).pack(anchor='w', pady=(8, 2))
+            tk.Label(self.carte_, text=T(nom), bg=FOND, fg=SOMBRE, font=(POLICE, 10)).pack(anchor='w', pady=(8, 2))
             e = tk.Entry(self.carte_, show='•' if cache else '', bg=CHAMP, fg=VERT, insertbackground=VERT, relief='flat', font=(POLICE, 13), highlightthickness=1,
                          highlightbackground='#00aa2a', highlightcolor=VERT)
             e.insert(0, valeur); e.pack(fill='x', ipady=6)
@@ -739,14 +1234,14 @@ def fenetre():
             return e
 
         def bouton(self, texte, action, plein=True, parent=None, **place):
-            b = tk.Button(parent or self.carte_, text=texte, command=action, relief='flat', cursor='hand2', font=(POLICE, 11, 'bold'), padx=12, pady=7, bg=VERT if plein else CHAMP,
+            b = tk.Button(parent or self.carte_, text=T(texte), command=action, relief='flat', cursor='hand2', font=(POLICE, 11, 'bold'), padx=12, pady=7, bg=VERT if plein else CHAMP,
                           fg=NOIR if plein else VERT, activebackground=PALE, activeforeground=NOIR, disabledforeground='#2c6b3a', highlightthickness=0 if plein else 1, highlightbackground='#00aa2a')
             b.pack(**(place or {'fill': 'x', 'pady': (12, 0)})); return b
 
         def dire(self, texte):
             if not self.carte_.winfo_exists(): return
             if not getattr(self, 'message', None) or not self.message.winfo_exists() or self.message.master is not self.carte_: self.message = self.texte('', ALERTE)
-            self.message.configure(text=texte)
+            self.message.configure(text=T(texte))
 
         def cacher_captures(self, oui):
             """Windows : la fenêtre n'apparaît pas dans les captures d'écran pendant que la clé ou les mots sont affichés."""
@@ -769,10 +1264,10 @@ def fenetre():
             self.bind('<Return>', lambda e: suite()); nom.focus_set()
 
         def courriel(self, code):
-            self.carte('Vérifier ton courriel', f"Aucun service d'envoi n'est fourni avec ce prototype. Pour envoyer le code à {code.adresse}, donne les accès d'une boîte d'envoi (SMTP). Ils servent une fois et ne sont pas gardés.")
+            self.carte('Vérifier ton courriel', T("Aucun service d'envoi n'est fourni avec ce prototype. Pour envoyer le code à {adresse}, donne les accès d'une boîte d'envoi (SMTP). Ils servent une fois et ne sont pas gardés.", adresse=code.adresse))
             serveur, usager, passe = self.champ('Serveur SMTP (TLS, port 465)'), self.champ('Utilisateur SMTP (adresse complète)'), self.champ('Mot de passe SMTP', True)
             def parti(_):
-                self.carte('Vérifier ton courriel', f'Code envoyé à {code.adresse}. Il est bon 10 minutes.')
+                self.carte('Vérifier ton courriel', T('Code envoyé à {adresse}. Il est bon 10 minutes.', adresse=code.adresse))
                 saisie = self.champ('Code à 6 chiffres')
                 def confirmer():
                     try: bon = code.verifier(saisie.get())
@@ -811,7 +1306,7 @@ def fenetre():
                 tk.Label(g, text=f'{i + 1:2} {m}', bg=CHAMP, fg=VERT, font=(POLICE, 11), anchor='w').grid(row=i % 10, column=i // 10, sticky='w', padx=8, pady=1)
             for k in range(3): g.columnconfigure(k, weight=1)
             fait = tk.BooleanVar(self)
-            tk.Checkbutton(self.carte_, text="J'ai écrit mes 30 mots sur papier", variable=fait, command=lambda: b.configure(state='normal' if fait.get() else 'disabled', bg=VERT if fait.get() else CHAMP),
+            tk.Checkbutton(self.carte_, text=T("J'ai écrit mes 30 mots sur papier"), variable=fait, command=lambda: b.configure(state='normal' if fait.get() else 'disabled', bg=VERT if fait.get() else CHAMP),
                            bg=FOND, fg=PALE, selectcolor=CHAMP, activebackground=FOND, activeforeground=PALE, font=(POLICE, 11)).pack(anchor='w', pady=4)
             def sceller():
                 n = self.neuf; prive = {'courriel': n['courriel'], 'verifie': n['verifie'], 'pseudo': nom_au_hasard()}
@@ -821,8 +1316,8 @@ def fenetre():
         def scelle(self, compte):
             self.compte, self.neuf = compte, None
             if compte.abri == 'aucun':
-                self.carte('Compte créé, sans puce', f"Je n'ai pas pu utiliser {ABRI[SYSTEME]} de cet ordinateur. Ta clé est protégée par ton mot de passe seulement : quelqu'un qui copie le fichier peut essayer des mots de passe.\n\n{compte.avis}")
-            else: self.carte('Clé scellée', f"Ta clé est scellée par {ABRI[SYSTEME]} de cet ordinateur, et effacée de l'écran. Il te faudra ton mot de passe à chaque ouverture.")
+                self.carte('Compte créé, sans puce', T("Je n'ai pas pu utiliser {abri} de cet ordinateur. Ta clé est protégée par ton mot de passe seulement : quelqu'un qui copie le fichier peut essayer des mots de passe.\n\n{avis}", abri=T(ABRI[SYSTEME]), avis=compte.avis))
+            else: self.carte('Clé scellée', T("Ta clé est scellée par {abri} de cet ordinateur, et effacée de l'écran. Il te faudra ton mot de passe à chaque ouverture.", abri=T(ABRI[SYSTEME])))
             self.bouton('Entrer', self.choix)
 
         # — retours —
@@ -854,15 +1349,21 @@ def fenetre():
             def hasard(): pseudo.delete(0, 'end'); pseudo.insert(0, nom_au_hasard())
             self.bouton('Un autre au hasard', hasard, False)
             colle = self.champ('Invitation reçue')
-            def aller(inv, hote):
-                try: self.compte.prive['pseudo'] = nom_valide(pseudo.get()); i = inv()
+            def aller(fabrique, hote):
+                try: self.compte.prive['pseudo'] = nom_valide(pseudo.get()); i, racine = fabrique()
                 except Erreur as e: return self.dire(str(e))
-                self.compte.prive['salon'] = {'invitation': i.texte(), 'hote': hote}; self.compte.garder(); self.ouvrir_salon()
-            self.bouton('Rejoindre', lambda: aller(lambda: Invitation.lire(colle.get()), False))
+                salon = {'invitation': i.texte(), 'hote': hote}
+                if racine: salon['root_prive'] = racine            # je suis root de ce salon : ma clé privée reste ici, jamais dans l'invitation
+                self.compte.prive['salon'] = salon; self.compte.garder(); self.ouvrir_salon()
+            def creer(genre):                                      # amis/grand : je crée une identité root ; duo reste sans rôles
+                def f():
+                    prive, pub = nouvelle_racine(); return Invitation(genre, root=pub), prive.hex()
+                return f
+            self.bouton('Rejoindre', lambda: aller(lambda: (Invitation.lire(colle.get()), None), False))
             self.texte('Ou crée le tien :', SOMBRE)
-            self.bouton('À deux', lambda: aller(lambda: Invitation('duo'), True), False)
-            self.bouton('Entre amis · 32 personnes, longs messages', lambda: aller(lambda: Invitation('amis'), True), False)
-            self.bouton('Grand salon · 1000 personnes, 650 caractères par message', lambda: aller(lambda: Invitation('grand'), True), False)
+            self.bouton('À deux', lambda: aller(lambda: (Invitation('duo'), None), True), False)
+            self.bouton('Entre amis · 32 personnes, longs messages', lambda: aller(creer('amis'), True), False)
+            self.bouton('Grand salon · 1000 personnes, 650 caractères par message', lambda: aller(creer('grand'), True), False)
 
         def ouvrir_salon(self):
             try: inv = Invitation.lire(self.compte.prive['salon']['invitation'])
@@ -895,9 +1396,10 @@ def fenetre():
                     while True:
                         try: await salon.entrer(); break
                         except Erreur as e: dire('info', str(e))
-                        except Exception as e: dire('info', f'Connexion impossible, je réessaie. ({type(e).__name__})')
+                        except Exception as e: dire('info', T('Connexion impossible, je réessaie. ({e})', e=type(e).__name__))
                         await salon.t.fermer(); await asyncio.sleep(20)
-                    dire('info', {'duo': 'Salon à deux ouvert.', 'amis': 'Salon ouvert.', 'grand': 'Grand salon ouvert.'}[inv.genre] + ' Entrée envoie, Maj+Entrée change de ligne.')
+                    dire('info', {'duo': 'Salon à deux ouvert. Entrée envoie, Maj+Entrée change de ligne.', 'amis': 'Salon ouvert. Entrée envoie, Maj+Entrée change de ligne.',
+                                  'grand': 'Grand salon ouvert. Entrée envoie, Maj+Entrée change de ligne.'}[inv.genre])
                     await salon.vivre()
                 finally: await asyncio.shield(salon.t.fermer())
             self.tache = asyncio.run_coroutine_threadsafe(vie(), self.boucle)
@@ -913,7 +1415,7 @@ def fenetre():
             j.configure(state='disabled')
             if en_bas: j.see('end')
 
-        def info(self, texte): self.ecrire_journal((f'-- {texte}\n', 'info'))
+        def info(self, texte): self.ecrire_journal((f'-- {T(texte)}\n', 'info'))
 
         def ajouter(self, nom, t, texte):
             self.corps.append((nom, texte)); self.corps[:-3000] = [None] * max(0, len(self.corps) - 3000)
@@ -924,7 +1426,7 @@ def fenetre():
             nom, texte = message
             self.clipboard_clear(); self.clipboard_append(texte.rstrip('\n'))      # sans retour final : rien ne s'exécute tout seul au collage
             n = texte.rstrip('\n').count('\n') + 1
-            self.copie.configure(text=f"Copié : {nom}, {n} ligne{'s' * (n > 1)}"); self.after(2500, lambda: self.copie.winfo_exists() and self.copie.configure(text='Copier le dernier message'))
+            self.copie.configure(text=T('Copié : {nom}, {n} lignes' if n > 1 else 'Copié : {nom}, {n} ligne', nom=nom, n=n)); self.after(2500, lambda: self.copie.winfo_exists() and self.copie.configure(text=T('Copier le dernier message')))
 
         def copier_dernier(self): self.corps and self.copier(self.corps[-1])
 
@@ -942,11 +1444,20 @@ def fenetre():
                     except Erreur as e: m = str(e); self.boite.put(lambda: (self.info(m), texte and not self.saisie.get('1.0', 'end-1c') and self.saisie.insert('1.0', texte)))
                 asyncio.run_coroutine_threadsafe(faire(), self.boucle)
             commande, _, reste = texte.strip().partition(' ')
-            if commande == '/aide': self.info('/nom NOUVEAU (ou /nom seul : au hasard) · /controle · /inviter · /quitter\n-- Clic droit sur un message : copie son texte seul.')
+            if commande == '/aide':
+                self.info('/nom NOUVEAU (ou /nom seul : au hasard) · /controle · /inviter · /quitter\n-- Clic droit sur un message : copie son texte seul.')
+                if s.racine: self.info('/silence NOM SECONDES · /quantop NOM · /dequantop NOM — réservé à root et aux quantops.')
             elif commande == '/nom':
-                def renommer(n=reste.strip() or nom_au_hasard()): s.renommer(n); return f'Ton pseudo : {n}'
+                def renommer(n=reste.strip() or nom_au_hasard()): s.renommer(n); return T('Ton pseudo : {nom}', nom=n)
                 sur_reseau(renommer)
-            elif commande == '/controle': sur_reseau(lambda: 'Compare ces 8 mots de vive voix, ils doivent être pareils : ' + s.controle())
+            elif commande == '/controle': sur_reseau(lambda: T('Compare ces 8 mots de vive voix, ils doivent être pareils : {mots}', mots=s.controle()))
+            elif commande == '/silence':
+                bout = reste.strip().rsplit(' ', 1)
+                avec = len(bout) == 2 and bout[1].isdigit()
+                nom, sec = (bout[0], int(bout[1])) if avec else (reste.strip(), 300)
+                sur_reseau(lambda n=nom, x=sec: (s.silence(n, x), T('{nom} en sourdine {s} s.', nom=n, s=max(1, x)))[1])
+            elif commande == '/quantop': sur_reseau(lambda n=reste.strip(): (s.nommer_quantop(n), T('{nom} est quantop.', nom=n))[1])
+            elif commande == '/dequantop': sur_reseau(lambda n=reste.strip(): (s.nommer_quantop(n, enlever=True), T("{nom} n'est plus quantop.", nom=n))[1])
             elif commande == '/inviter': self.inviter(s.inv)
             elif commande == '/quitter': self.quitter()
             else: sur_reseau(lambda: s.envoyer(texte))
@@ -954,21 +1465,21 @@ def fenetre():
             return 'break'
 
         def inviter(self, inv):
-            f = tk.Toplevel(self, bg=FOND, padx=24, pady=20); f.title('Invitation'); f.transient(self); f.resizable(False, False)
-            tk.Label(f, text=('Pour une seule personne. La première qui l\'utilise prend la place.' if inv.genre == 'duo' else f'Toute personne qui l\'a peut entrer et tout lire ({inv.places} places).')
-                     + '\nDonne-la en main propre, ou par un canal que tu crois sûr.', bg=FOND, fg=PALE, font=(POLICE, 10), justify='left', wraplength=440).pack(anchor='w')
+            f = tk.Toplevel(self, bg=FOND, padx=24, pady=20); f.title(T('Invitation')); f.transient(self); f.resizable(False, False)
+            tk.Label(f, text=T('Pour une seule personne. La première qui l\'utilise prend la place.\nDonne-la en main propre, ou par un canal que tu crois sûr.' if inv.genre == 'duo' else
+                                'Toute personne qui l\'a peut entrer et tout lire ({places} places).\nDonne-la en main propre, ou par un canal que tu crois sûr.', places=inv.places), bg=FOND, fg=PALE, font=(POLICE, 10), justify='left', wraplength=440).pack(anchor='w')
             m = [list(l) for l in segno.make(inv.texte(), error='m', micro=False).matrix]; n = len(m) + 8; pas = 300 // n
             q = tk.Canvas(f, width=n * pas, height=n * pas, bg='white', highlightthickness=0); q.pack(pady=14)
             for y, ligne in enumerate(m):
                 for x, noir in enumerate(ligne):
                     if noir: q.create_rectangle((x + 4) * pas, (y + 4) * pas, (x + 5) * pas, (y + 5) * pas, fill='black', width=0)
             tk.Label(f, text=inv.texte(), bg=FOND, fg=VERT, font=(POLICE, 10)).pack()
-            def copier(): self.clipboard_clear(); self.clipboard_append(inv.texte()); b.configure(text='Copiée')
+            def copier(): self.clipboard_clear(); self.clipboard_append(inv.texte()); b.configure(text=T('Copiée'))
             b = self.bouton("Copier l'invitation", copier, True, f); self.bouton('Fermer', f.destroy, False, f); f.bind('<Escape>', lambda e: f.destroy())
             self.fenetre_invitation = f
 
         def quitter(self):
-            if not messagebox.askyesno('BLITE CHAT', "Quitter ce salon ? Tes messages en seront retirés. Garde l'invitation si tu veux y revenir.", parent=self): return
+            if not messagebox.askyesno('BLITE CHAT', T("Quitter ce salon ? Tes messages en seront retirés. Garde l'invitation si tu veux y revenir."), parent=self): return
             salon, tache = self.salon, self.tache
             async def partir():
                 try: await asyncio.wait_for(salon.quitter(), 10)
@@ -985,7 +1496,7 @@ def fenetre():
                 except Exception: pass
             self.destroy()
 
-        def report_callback_exception(self, genre, e, trace): messagebox.showerror('BLITE CHAT', f'Erreur imprévue : {genre.__name__} {e}')
+        def report_callback_exception(self, genre, e, trace): messagebox.showerror('BLITE CHAT', T('Erreur imprévue : {e}', e=f'{genre.__name__} {e}'))
 
     return App()
 
@@ -1001,7 +1512,8 @@ def une_seule_fois():
 
 
 if __name__ == '__main__':
+    if 'essai' in sys.argv[1:]: sys.exit(asyncio.run(essai(next((a for a in sys.argv[1:] if a.startswith('blite:')), ''))))
     verrou = une_seule_fois()
     if not verrou:
-        import tkinter.messagebox; tkinter.Tk().withdraw(); tkinter.messagebox.showinfo('BLITE CHAT', 'BLITE CHAT est déjà ouvert.'); sys.exit()
+        import tkinter.messagebox; tkinter.Tk().withdraw(); tkinter.messagebox.showinfo('BLITE CHAT', T('BLITE CHAT est déjà ouvert.')); sys.exit()
     fenetre().mainloop()

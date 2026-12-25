@@ -3,7 +3,7 @@
 *Prototype, for friends. [Version française](LISEZ-MOI-TABARNAK)*
 
 A private, IRC-style chat for friends, using the Veilid network. Supports one room at a time; no member lists or user accounts.
-The app itself is in French.
+The app is in French by default; run `py blite.py lang=en` for English (the choice is remembered). Commands, the 30 words, and the 8 check words are never translated.
 
 > **Prototype, never audited. Do not use it for anything where your security is at stake.**
 
@@ -44,7 +44,7 @@ Upon the first launch, it will ask for permission to install its required librar
 
 ### WIN2VEILID (optional): running without Ubuntu, via a tunnel
 
-Not tested yet. Only applicable if the person inviting you has a node on a server and has provided you with SSH access.
+Tested on 25 December 2026 against a server node: the tunnel reached the node's local JSON API (Veilid 0.6.0) and it answered. A full chat between two different computers through a tunnel is still untested. Only applicable if the person inviting you has a node on a server and has provided you with SSH access. Whoever holds the tunnel controls that node: server owners should give each friend a no-shell account with their own SSH key, never root.
 Replace `ACCOUNT` and `SERVER`, then leave this window open while you chat:
 
 ```powershell
@@ -81,8 +81,18 @@ only the text: no name, no timestamp, and no trailing newline.
 | `/nom` | Pick a random name |
 | `/controle` | Show 8 words to compare out loud with the other person |
 | `/inviter` | Show the invitation |
-| `/quitter` | Leave the room |
+| `/quitter` | Leave the room and remove your messages from it |
 | `/aide` | Help |
+
+Operator commands, in rooms with roles (root and quantops). Orders are signed; a quantop can do nothing against root or another quantop, and there are ten quantops at most.
+
+| Command | Who | What it does |
+|---|---|---|
+| `/silence NAME SECONDS` | quantops, root | Mute someone for a time (300 seconds if no number is given) |
+| `/quantop NAME` | root | Appoint a quantop |
+| `/dequantop NAME` | root | Remove a quantop |
+
+Planned, not implemented yet: `/summon` (call an operator, once a day, both sides must accept), `/postuler` (apply to become a quantop), `/kick` and `/ban` (remove or block for a time), `/coup` (vote to replace a quantop), `/sacrifice` (ask for computing power for the cause, everyone answers for their own computer), `/terminate` (block forever) and `/beacon` (open the room for 5 minutes).
 
 | Room | Capacity | Per message |
 |---|---|---|
@@ -118,5 +128,5 @@ Keep your key and your 30 words on paper, offline. No one should ever ask you fo
 
 ## Tested, not tested
 
-- ✅ A real TPM chip on Windows 11; installation; two copies through the same Veilid node.
-- ❌ Two different computers; Linux; Mac; sending a real email.
+- ✅ A real TPM chip on Windows 11; installation; two copies through the same Veilid node; an SSH tunnel to a server node's local API (WIN2VEILID, server side).
+- ❌ Two different computers chatting; Linux; Mac; sending a real email.

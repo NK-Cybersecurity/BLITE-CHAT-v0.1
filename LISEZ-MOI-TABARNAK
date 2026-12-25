@@ -94,6 +94,19 @@ ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:5959:127.0.0.1:5959 COMPTE@SERVE
 ## Dans le salon
 Entrée envoie, Maj+Entrée change de ligne. « Copier le dernier message » et le clic droit copient le texte seul, sans nom ni heure,
 sans retour final. `/nom X`, `/nom` (au hasard), `/controle`, `/inviter`, `/quitter`, `/aide`.
+L'application est en français par défaut ; `py blite.py lang=en` pour l'anglais (le choix est gardé). Les commandes, les 30 mots et les
+8 mots de contrôle ne sont jamais traduits.
+
+Commandes d'opérateur, dans les salons avec rôles (root et quantops). Les ordres sont signés ; un quantop ne peut rien contre root ni
+un autre quantop, et il y a dix quantops au plus :
+- `/silence NOM SECONDES` (quantops, root) : mettre quelqu'un en sourdine un temps (300 secondes sans nombre)
+- `/quantop NOM` (root) : nommer un quantop
+- `/dequantop NOM` (root) : retirer un quantop
+
+Prévues, pas encore implémentées : `/summon` (appeler un opérateur, une fois par jour, les deux doivent accepter), `/postuler`
+(candidature comme quantop), `/kick` et `/ban` (expulser ou bloquer un temps), `/coup` (vote pour remplacer un quantop),
+`/sacrifice` (demander du calcul pour la cause, chacun répond pour son ordinateur), `/terminate` (bloquer pour toujours) et
+`/beacon` (ouvrir le salon 5 minutes).
 
 
 | Salon | Places | Par message |
@@ -121,8 +134,11 @@ Linux, Trousseau sous Mac. Sans puce, BLITE le dit et continue avec le mot de pa
 
 
 ## Essayé, pas essayé
-- ✅ Vraie puce TPM sous Windows 11 ; installation ; deux copies par le même nœud Veilid.
-- ❌ Deux ordinateurs différents ; Linux ; Mac ; l'envoi d'un vrai courriel.
+- ✅ Vraie puce TPM sous Windows 11 ; installation ; deux copies par le même nœud Veilid ; tunnel SSH vers l'API locale d'un nœud
+  sur serveur (WIN2VEILID, côté serveur, essayé le 25 décembre 2026 : l'API Veilid 0.6.0 a répondu par le tunnel).
+- ❌ Deux ordinateurs différents qui se parlent ; Linux ; Mac ; l'envoi d'un vrai courriel.
+- Qui tient le tunnel contrôle le nœud : le propriétaire du serveur donne à chaque ami un compte sans shell avec sa propre clé SSH,
+  jamais root.
 
 
 `test_blite.py` : essais, avec le Python de l'environnement de BLITE. `--reseau` ajoute la conversation par le vrai nœud.
