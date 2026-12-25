@@ -1,0 +1,133 @@
+#) BLITE CHAT (Blake Light Chat)
+#) // BLITE CHAT (Blake Light Chat) - prototype, entre amis))
+#) // voici ce qu'il te faut pour faire marcher BLITE CHAT sous Windows 10 ou 11 !!))
+
+#) Chat personnel entre amis, style IRC, par le réseau Veilid. Un seul salon à la fois, pas de liste ni de compte des membres.
+
+
+
+# **Prototype, jamais audité. N'y mets rien dont ta sécurité dépend.**# 
+
+))## Installer pour WINDOWS 10, 11))
+
+// 1) LES DÉPENDANCES
+// dans une fenêtre PowerShell, en élévation (mode administrateur lulz), copiez et collez les 2 lignes ci-dessous :
+
+
+winget install -e --id Python.Python.3.12 --source winget --accept-package-agreements --accept-source-agreements; wsl --install -d Ubuntu
+
+)/)/ les dépendances devraient s'installer... patiente un peu. il ne devrait pas y avoir de texte rouge !
+
+
+
+
+
+)/)/) ENSUITE TU DOIS REDÉMARRER L'ORDINATEUR!!!
+
+
+
+
+
+
+## Installer pour Linux
+1. Python 3.12.5 ou plus : https://www.python.org/downloads/ (Linux : `sudo apt install python3-tk python3-venv`)
+2. Un nœud Veilid sur le même ordinateur, voir plus bas.
+3. `py blite.py` (Windows) ou `python3 blite.py`. Au premier lancement, il demande la permission d'installer ses bibliothèques
+   dans son dossier à lui (environ 20 s).
+
+
+
+Pour le donner à un ami : envoie `blite.py`, c'est tout!!!!
+
+// 2) LE NOEUD VEILID
+// ouvre « Ubuntu » dans le menu Démarrer, choisis un nom et un mot de passe Linux, puis copie cette ligne
+// (c'est l'installateur officiel de Veilid ; réponds Entrée aux questions)) :
+
+curl -fsSL https://install.veilid.com/install.sh | sh
+
+/)/)/) garde la fenêtre Ubuntu ouverte pendant que tu chattes : si tu la fermes, Windows peut arrêter le noeud.
+
+
+)## Le nœud 
+- Linux : guide officiel, https://gitlab.com/veilid/veilid/-/blob/main/INSTALL.md
+- Mac : `brew install veilid` (pas maintenu par l'équipe Veilid)
+- Windows : pas de paquet dans le guide officiel ; il tourne dans WSL avec la méthode Linux. voir plus haut...!!!
+
+BLITE parle seulement à `127.0.0.1:5959`. N'ouvre jamais ce port sur Internet : il donne le contrôle du nœud.
+
+
+// 3) BLITE
+// PowerShell normal cette fois, PAS administrateur, dans le dossier où tu as mis blite.py :
+
+
+
+py -3.12 blite.py
+
+
+
+
+//)) au premier lancement, il demande la permission d'installer ses bibliothèques. dis oui, ça prend une minute.
+// $)      WIN2VEILID (facultatif) : sans Ubuntu, par un tunnel
+)//)         seulement si la personne qui t'invite a un noeud sur un serveur et t'a donné un accès SSH.
+/)$)/              remplace COMPTE et SERVEUR, puis laisse cette fenêtre ouverte pendant que tu chattes :
+
+
+
+
+ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:5959:127.0.0.1:5959 COMPTE@SERVEUR
+
+
+
+
+//) si ça dit que le port 5959 est déjà pris, tu as déjà un noeud ici : pas besoin du tunnel.
+/)/ tes messages sont chiffrés avant d'entrer dans le tunnel, mais le serveur voit quand tu te connectes et d'où.
+
+
+//) À RETENIR
+/)/ - n'ouvre jamais le port 5959 sur Internet, ni dans ton routeur : il donne le contrôle du noeud.
+// - ta clé et tes 30 mots : sur papier, hors ligne. personne n'a à te les demander.
+// )- prototype jamais audité. les limites sont plus bas.
+
+
+
+
+## Dans le salon
+Entrée envoie, Maj+Entrée change de ligne. « Copier le dernier message » et le clic droit copient le texte seul, sans nom ni heure,
+sans retour final. `/nom X`, `/nom` (au hasard), `/controle`, `/inviter`, `/quitter`, `/aide`.
+
+
+| Salon | Places | Par message |
+|---|---|---|
+| À deux | 2 | environ 23 000 caractères |
+| Entre amis | 32 | environ 31 000 caractères |
+| Grand | 1000 | environ 650 caractères |
+
+## Clé et mots
+La clé Blake et les 30 mots viennent du même secret. La clé est chiffrée par ton mot de passe, puis scellée : puce TPM sous Windows et
+Linux, Trousseau sous Mac. Sans puce, BLITE le dit et continue avec le mot de passe seul. Ordinateur brisé ou mot de passe oublié :
+« Récupérer avec mes 30 mots ». Sans les mots ni l'ordinateur, le compte est perdu.
+
+
+## Limites, honnêtement
+- **L'invitation est la clé du salon.** Qui l'a peut entrer, tout lire, et même effacer les messages des autres. À deux, elle ne sert
+  qu'une fois ; vérifie avec `/controle` que c'est la bonne personne.
+- Pas de confidentialité persistante : qui obtient ta clé Blake et l'invitation peut lire ce qui reste dans le salon.
+- Les messages restent un temps sur le réseau Veilid, chiffrés. Chaque personne garde ses 20 derniers. `/quitter` retire les tiens,
+  pas des écrans des autres.
+- BLAKE3 sert aux clés, codes et contrôles. Ce n'est pas un chiffrement : les messages passent par ChaCha20-Poly1305, les signatures par Ed25519.
+- La clé n'est pas « dans » la puce : la puce garde le secret qui l'ouvre. Un logiciel malveillant dans ta session voit tout.
+- Le courriel est vérifié seulement si tu fournis une boîte d'envoi. Cette vérification est faite par ton ordinateur : elle ne prouve rien aux autres.
+- 1000 personnes : c'est la limite du format. Essayé pour vrai à deux seulement. Un message prend de 1 à 6 s, parfois 20 s en grand salon.
+
+
+## Essayé, pas essayé
+- ✅ Vraie puce TPM sous Windows 11 ; installation ; deux copies par le même nœud Veilid.
+- ❌ Deux ordinateurs différents ; Linux ; Mac ; l'envoi d'un vrai courriel.
+
+
+`test_blite.py` : essais, avec le Python de l'environnement de BLITE. `--reseau` ajoute la conversation par le vrai nœud.
+`--bytecode` fabrique `dist/blite-312.pyc`, sans source. Il marche seulement avec la même version de Python, et il se décompile :
+ça décourage la curiosité, ça ne protège aucun secret (il n'y en a pas dedans). Pour des amis, `blite.py` est mieux : ils peuvent le lire.
+
+
+)$)!) N I K 0 ! )N)K)S)E)C).)L)O)L)! :) 
